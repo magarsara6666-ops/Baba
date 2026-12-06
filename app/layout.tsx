@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   description:
     "Professional consultation and modern treatment options for varicose veins, fistula/fissure and piles/hemorrhoids.",
   icons: { icon: "/favicon.png", shortcut: "/favicon.png" },
+  verification: {
+    google: "mN-Ktjaxi0z-F8IJ5IOirlXfeclYvO1DZUhmNRen974",
+  },
   ...(clinic.websiteUrl ? { metadataBase: new URL(clinic.websiteUrl) } : {}),
 };
 export default function RootLayout({
