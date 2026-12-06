@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { MessageCircle, ShieldCheck, ArrowRight } from "lucide-react";
 import {
@@ -125,10 +126,16 @@ export function AIChatButton() {
     </Dialog>
   );
 }
+const DEFAULT_GA_ID = "G-YCNEL3ZG8Z";
+const DEFAULT_META_PIXEL_ID = "1078528721881531";
+let analyticsInitialized = false;
+
 function initializeAnalytics() {
-  const ga = process.env.NEXT_PUBLIC_GA_ID;
+  if (analyticsInitialized || typeof window === "undefined") return;
+  const ga = process.env.NEXT_PUBLIC_GA_ID || DEFAULT_GA_ID;
   const gtm = process.env.NEXT_PUBLIC_GTM_ID;
-  const pixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const pixel =
+    process.env.NEXT_PUBLIC_META_PIXEL_ID || DEFAULT_META_PIXEL_ID;
   const addScript = (src: string) => {
     if (document.querySelector(`script[src="${src}"]`)) return;
     const element = document.createElement("script");
@@ -145,7 +152,7 @@ function initializeAnalytics() {
     };
     addScript(`https://www.googletagmanager.com/gtag/js?id=${ga}`);
     window.gtag("js", new Date());
-    window.gtag("config", ga);
+    window.gtag("config", ga, { send_page_view: false });
   }
   if (gtm && /^GTM-[A-Z0-9]+$/.test(gtm)) {
     window.dataLayer = window.dataLayer || [];
@@ -172,23 +179,54 @@ function initializeAnalytics() {
     window.fbq("init", pixel);
     window.fbq("track", "PageView");
   }
+  analyticsInitialized = Boolean(
+    (ga && /^G-[A-Z0-9]+$/.test(ga) && !gtm) ||
+      (gtm && /^GTM-[A-Z0-9]+$/.test(gtm)) ||
+      (pixel && /^\d+$/.test(pixel)),
+  );
+}
+
+function trackPageView(pathname: string) {
+  if (!analyticsInitialized || typeof window === "undefined") return;
+  const pagePath = `${pathname}${window.location.search}`;
+  if (window.gtag) {
+    window.gtag("event", "page_view", {
+      page_path: pagePath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  } else if (window.dataLayer) {
+    window.dataLayer.push({
+      event: "page_view",
+      page_path: pagePath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }
 }
 export function AnalyticsConsent() {
   const [show, setShow] = useState(false);
+  const pathname = usePathname();
   useEffect(() => {
     const onReady = () => {
       const preference = localStorage.getItem("deepsara-analytics-consent");
       setShow(!preference);
-      if (preference === "accepted") initializeAnalytics();
+      if (preference === "accepted") {
+        initializeAnalytics();
+        trackPageView(pathname);
+      }
     };
     const id = requestAnimationFrame(onReady);
     return () => cancelAnimationFrame(id);
-  }, []);
+  }, [pathname]);
   function select(choice: string) {
     const previous = localStorage.getItem("deepsara-analytics-consent");
     localStorage.setItem("deepsara-analytics-consent", choice);
     setShow(false);
-    if (choice === "accepted" && previous !== "accepted") initializeAnalytics();
+    if (choice === "accepted" && previous !== "accepted") {
+      initializeAnalytics();
+      trackPageView(pathname);
+    }
     if (choice === "declined" && previous === "accepted")
       window.location.reload();
   }
