@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /internal/
+Disallow: /private/
+
+Sitemap: https://deepsara.magarsara.com/sitemap.xml
