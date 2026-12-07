@@ -5,7 +5,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       ...(clinic.websiteUrl
-        ? { allow: "/", disallow: "/api/" }
+        ? {
+            allow: "/",
+            // Keep APIs and any future private/admin namespaces out of search
+            // while leaving public pages, images, CSS and JS crawlable.
+            disallow: ["/api/", "/admin/", "/internal/", "/private/"],
+          }
         : { disallow: "/" }),
     },
     ...(clinic.websiteUrl
