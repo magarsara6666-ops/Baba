@@ -25,8 +25,8 @@ import { ConsultationForm } from "@/components/consultation-form";
 import { seo } from "@/lib/seo";
 import { clinic } from "@/lib/clinic";
 export const metadata = seo(
-  "Laser Clinic Nepal | Medical & Surgical Care | Deepsara",
-  "DEEPSARA Laser Clinic offers medical and surgical care for all ages, serving Nepal, India, Malaysia and the Middle East. Book your consultation today.",
+  "DEEPSARA MULTISPECIALITY AND LASER CLINIC | Nepal",
+  "DEEPSARA MULTISPECIALITY AND LASER CLINIC offers laser, medical and surgical services in Nepal for patients of all ages. Book a consultation today.",
   "/",
 );
 export default function Home() {
