@@ -321,7 +321,7 @@ export function Benefits() {
       <div className="container">
         <SectionHeading
           eyebrow="CARE BUILT AROUND YOU"
-          title="Why Choose DEEPSARA MultiSPECIALITY AND LASER CLINIC?"
+          title="Why Choose DEEPSARA MULTISPECIALITY AND LASER CLINIC?"
         />
         <div className="benefit-grid">
           {benefits.map(([title, text], i) => {

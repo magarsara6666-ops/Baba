@@ -37,7 +37,7 @@ export default function Home() {
           <div className="hero-copy">
             <span className="eyebrow hero-clinic-name">
               <span className="tiny-line" />
-              DEEPSARA MultiSPECIALITY AND LASER CLINIC
+              DEEPSARA MULTISPECIALITY AND LASER CLINIC
             </span>
             <h1>
               <span className="hero-title-main">

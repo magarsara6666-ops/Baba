@@ -11,7 +11,7 @@ import { clinic } from "@/lib/clinic";
 import { JsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: {
-    default: "DEEPSARA MultiSPECIALITY AND LASER CLINIC",
+    default: "DEEPSARA MULTISPECIALITY AND LASER CLINIC",
     template: "%s | Deepsara",
   },
   description:

@@ -16,7 +16,7 @@ export default function Services() {
     <>
       <PageHero
         title="Specialized Treatment & Care"
-        text="Explore consultation and treatment options available at DEEPSARA MultiSPECIALITY AND LASER CLINIC."
+        text="Explore consultation and treatment options available at DEEPSARA MULTISPECIALITY AND LASER CLINIC."
       />
       <section className="section container">
         <ServiceGrid />

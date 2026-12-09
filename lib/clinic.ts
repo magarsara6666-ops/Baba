@@ -1,5 +1,5 @@
 export const clinic = {
-  name: "DEEPSARA MultiSPECIALITY AND LASER CLINIC",
+  name: "DEEPSARA MULTISPECIALITY AND LASER CLINIC",
   phone: process.env.NEXT_PUBLIC_CLINIC_PHONE || "9855087612",
   whatsapp: process.env.NEXT_PUBLIC_CLINIC_WHATSAPP || "9855087612",
   email:
