@@ -1,5 +1,5 @@
 export const clinic = {
-  name: "Deepsara Super Speciality and Laser Clinic",
+  name: "DEEPSARA MultiSPECIALITY AND LASER CLINIC",
   phone: process.env.NEXT_PUBLIC_CLINIC_PHONE || "9855087612",
   whatsapp: process.env.NEXT_PUBLIC_CLINIC_WHATSAPP || "9855087612",
   email:
@@ -12,7 +12,7 @@ export const clinic = {
     "Morning: 7:00–8:00 AM · Evening: 5:00–7:00 PM",
   websiteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://magarsara.com",
+    "https://deepsara.magarsara.com",
   googleMapsUrl: process.env.NEXT_PUBLIC_MAPS_URL || "",
   mapsEmbedUrl: process.env.NEXT_PUBLIC_MAPS_EMBED_URL || "",
   doctorName: "Dr Deepak Thapa Magar",
