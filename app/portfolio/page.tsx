@@ -40,8 +40,8 @@ export default function Portfolio() {
       <section className="section container portfolio-profile">
         <div className="portfolio-photo">
           <Image
-            src="/images/sara-portfolio-portrait.png"
-            alt="Sara portrait"
+            src="/images/dr-deepak-hero-approved.png"
+            alt="Dr Deepak Thapa Magar in a modern clinic"
             fill
             sizes="(max-width: 700px) 180px, 220px"
             priority
