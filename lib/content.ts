@@ -183,6 +183,51 @@ export const formatArticleDate = (date: string) =>
   }).format(new Date(`${date}T00:00:00Z`));
 export const articles: Article[] = [
   {
+    slug: "laser-varicose-vein-treatment",
+    title: "Laser Treatment for Varicose Vein: What Patients Should Know",
+    category: "Varicose Veins",
+    excerpt:
+      "Learn how laser treatment for varicose vein concerns is assessed, what the procedure involves and which questions to ask before deciding.",
+    date: "2026-12-09",
+    author: "Deepsara Clinic Team",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
+    seoTitle: "Laser Treatment for Varicose Vein | Deepsara Clinic",
+    seoDescription:
+      "Learn about laser treatment for varicose vein concerns, assessment, recovery and questions to ask at Deepsara Clinic in Nepal.",
+    treatment: "varicose-veins",
+    sections: [
+      {
+        heading: "What are varicose veins?",
+        text: "Varicose veins are enlarged, twisted veins, usually in the legs. They may cause visible bulging veins, aching, heaviness, swelling or itching. Some visible veins cause no symptoms, while persistent or worsening symptoms deserve an assessment.",
+      },
+      {
+        heading: "What is laser treatment for varicose vein concerns?",
+        text: "Laser treatment for varicose vein concerns, also called endovenous laser treatment or EVLT, uses a thin catheter and ultrasound guidance to apply laser energy inside a selected vein. The energy closes that vein so blood can travel through healthier veins.",
+      },
+      {
+        heading: "Who should consider an assessment?",
+        text: "People with ongoing leg pain, heaviness, swelling, skin changes, recurrent symptoms or a painful hard vein may benefit from professional evaluation. Teachers, cooks, barbers, doctors, nurses and traffic or police workers should mention how standing or sitting affects their symptoms.",
+      },
+      {
+        heading: "How is treatment planned?",
+        text: "A clinician reviews your symptoms and medical history. A duplex ultrasound may be used to confirm the diagnosis, assess blood flow and plan treatment. Laser treatment is not suitable for everyone; other options may include foam sclerotherapy or surgery.",
+      },
+      {
+        heading: "What happens during and after the procedure?",
+        text: "Your clinician explains the procedure, anaesthetic, activity guidance and follow-up before treatment. Temporary bruising, tightness or tenderness can occur. Recovery varies, so follow the instructions given for walking, compression, wound care and returning to work.",
+      },
+      {
+        heading: "Questions to ask before deciding",
+        text: "Ask why the treatment is recommended, what alternatives are available, what investigations you need, what recovery may involve, what risks to watch for, how much it will cost and who to contact after the procedure.",
+      },
+      {
+        heading: "Frequently asked questions",
+        text: "Is it painful? Local anaesthetic is commonly used, although pressure or temporary tenderness may occur. Can veins return? New veins or symptoms may develop later. How much does it cost? The cost depends on your assessment, investigations and treatment plan, so request an individualized estimate.",
+      },
+    ],
+  },
+  {
     slug: "understanding-varicose-veins",
     title: "Understanding Varicose Veins",
     category: "Varicose Veins",
