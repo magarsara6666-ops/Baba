@@ -125,7 +125,10 @@ export default async function ArticlePage({
           headline: a.title,
           description: a.excerpt,
           datePublished: a.date,
-          author: { "@type": "Organization", name: clinic.name },
+          author: {
+            "@type": a.author === "Deepsara Clinic Team" ? "Organization" : "Person",
+            name: a.author,
+          },
           publisher: { "@type": "Organization", name: clinic.name },
           ...(clinic.websiteUrl
             ? { mainEntityOfPage: `${clinic.websiteUrl}/blog/${slug}` }

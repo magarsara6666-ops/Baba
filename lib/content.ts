@@ -189,7 +189,7 @@ export const articles: Article[] = [
     excerpt:
       "Learn how laser treatment for varicose vein concerns is assessed, what the procedure involves and which questions to ask before deciding.",
     date: "2026-12-09",
-    author: "Deepsara Clinic Team",
+    author: "Dr Deepak Thapa Magar",
     featuredImage: "/images/dr-deepak-hero-approved.png",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     seoTitle: "Laser Treatment for Varicose Vein | Deepsara Clinic",
