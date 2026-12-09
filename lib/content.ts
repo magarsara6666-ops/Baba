@@ -190,7 +190,7 @@ export const articles: Article[] = [
       "A clear introduction to vein concerns and the value of a professional assessment.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-thapa-magar-clinic.png",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     seoTitle: "Understanding Varicose Veins | Deepsara Clinic",
     seoDescription:
@@ -215,8 +215,8 @@ export const articles: Article[] = [
       "A short guide to itching, swelling, discomfort and bleeding, and when to seek advice.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/consultation.jpg",
-    featuredImageAlt: "Private consultation at Deepsara Clinic",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     treatment: "piles-hemorrhoids",
     sections: [
       {
@@ -237,8 +237,8 @@ export const articles: Article[] = [
       "A simple introduction to anal fissures, common symptoms and available treatment options.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/PHOTO-2026-10-03-16-50-39-removebg-preview.png",
-    featuredImageAlt: "Patient education resources from Deepsara Clinic",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     treatment: "fistula-fissure",
     sections: [
       {
@@ -262,8 +262,8 @@ export const articles: Article[] = [
     excerpt: "What to discuss when seeking guidance for a possible fistula.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/consultation.jpg",
-    featuredImageAlt: "A supportive consultation at Deepsara Clinic",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     treatment: "fistula-fissure",
     sections: [
       {
@@ -284,7 +284,7 @@ export const articles: Article[] = [
       "A practical checklist for understanding suitability, risks and alternatives.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-thapa-magar-clinic.png",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
     featuredImageAlt: "Dr Deepak Thapa Magar discussing treatment options",
     sections: [
       {
@@ -304,8 +304,8 @@ export const articles: Article[] = [
     excerpt: "Simple ways to prepare for a private, productive conversation.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/PHOTO-2026-10-03-16-50-39-removebg-preview.png",
-    featuredImageAlt: "Preparing for a consultation at Deepsara Clinic",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     sections: [
       {
         heading: "Prepare your questions",

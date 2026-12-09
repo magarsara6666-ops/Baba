@@ -24,7 +24,7 @@ import {
 } from "@/lib/content";
 import { Action, Actions } from "./actions";
 import { Logo } from "./header";
-const DOCTOR_PHOTO = "/images/dr-deepak-thapa-magar-clinic.png?v=2";
+const DOCTOR_PHOTO = "/images/dr-deepak-hero-approved.png";
 export function SectionHeading({
   eyebrow,
   title,
