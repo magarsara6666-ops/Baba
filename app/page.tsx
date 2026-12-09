@@ -25,8 +25,8 @@ import { ConsultationForm } from "@/components/consultation-form";
 import { seo } from "@/lib/seo";
 import { clinic } from "@/lib/clinic";
 export const metadata = seo(
-  "Advanced Laser Treatment & Free Consultation",
-  "Professional guidance and treatment options for varicose veins, fistula/fissure and piles. Start with a private, free consultation call.",
+  "Laser Clinic Nepal | Medical & Surgical Care | Deepsara",
+  "DEEPSARA Laser Clinic offers medical and surgical care for all ages, serving Nepal, India, Malaysia and the Middle East. Book your consultation today.",
   "/",
 );
 export default function Home() {
