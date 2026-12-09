@@ -24,6 +24,7 @@ import {
 } from "@/lib/content";
 import { Action, Actions } from "./actions";
 import { Logo } from "./header";
+const DOCTOR_PHOTO = "/images/dr-deepak-thapa-magar-clinic.png?v=2";
 export function SectionHeading({
   eyebrow,
   title,
@@ -407,7 +408,7 @@ export function DoctorCard() {
     <article className="doctor-card">
       <div className="doctor-photo">
         <Image
-          src="/images/dr-deepak-thapa-magar-clinic.png"
+          src={DOCTOR_PHOTO}
           alt="Dr Deepak Thapa Magar in a modern clinic"
           fill
           sizes="(max-width: 640px) 100vw, 280px"
@@ -428,7 +429,7 @@ export function ConsultationPhoto({ className = "" }: { className?: string }) {
   return (
     <div className={`consultation-photo ${className}`}>
       <Image
-        src="/images/dr-deepak-thapa-magar-clinic.png"
+        src={DOCTOR_PHOTO}
         alt="Dr Deepak Thapa Magar in a modern clinic"
         fill
         sizes="(max-width: 768px) 100vw, 50vw"
