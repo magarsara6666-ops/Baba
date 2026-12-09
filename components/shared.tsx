@@ -12,6 +12,7 @@ import {
   Check,
   LockKeyhole,
 } from "lucide-react";
+import { formatArticleDate } from "@/lib/content";
 import { clinic, disclaimer } from "@/lib/clinic";
 import {
   treatments,
@@ -354,14 +355,15 @@ export function BlogCard({
         href={`/blog/${article.slug}`}
         className={`blog-art art-${index % 3}`}
       >
+        <Image
+          src={article.featuredImage}
+          alt={article.featuredImageAlt}
+          fill
+          sizes="(max-width: 800px) 100vw, 33vw"
+          className="blog-art-image"
+        />
+        <span className="blog-art-overlay" aria-hidden="true" />
         <span>{article.category}</span>
-        {index % 3 === 0 ? (
-          <Stethoscope />
-        ) : index % 3 === 1 ? (
-          <HeartPulse />
-        ) : (
-          <MessagesSquare />
-        )}
       </Link>
       <div className="blog-body">
         <span className="eyebrow">{article.category}</span>
@@ -370,7 +372,7 @@ export function BlogCard({
         </h3>
         <p>{article.excerpt}</p>
         <div className="blog-bottom">
-          <time dateTime={article.date}>03 October 2026</time>
+          <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
           <Link
             href={`/blog/${article.slug}`}
             aria-label={`Read ${article.title}`}
@@ -383,9 +385,18 @@ export function BlogCard({
   );
 }
 export function BlogGrid({ limit }: { limit?: number }) {
+  const visibleArticles = articles.slice(0, limit);
+  if (visibleArticles.length === 0) {
+    return (
+      <div className="empty-state">
+        <h2>New resources are on the way</h2>
+        <p>We’re preparing helpful patient education articles. Please check back soon.</p>
+      </div>
+    );
+  }
   return (
     <div className="blog-grid">
-      {articles.slice(0, limit).map((a, i) => (
+      {visibleArticles.map((a, i) => (
         <BlogCard key={a.slug} article={a} index={i} />
       ))}
     </div>

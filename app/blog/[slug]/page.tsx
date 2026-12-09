@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles, treatments } from "@/lib/content";
+import { formatArticleDate } from "@/lib/content";
+import Image from "next/image";
 import { Breadcrumbs, CTASection, BlogCard } from "@/components/shared";
 import { ViewEvent } from "@/components/interactive";
 import { seo, JsonLd } from "@/lib/seo";
@@ -17,10 +19,10 @@ export async function generateMetadata({
   const a = articles.find((a) => a.slug === slug);
   return a
     ? {
-        ...seo(a.title, a.excerpt, `/blog/${slug}`),
+        ...seo(a.seoTitle ?? a.title, a.seoDescription ?? a.excerpt, `/blog/${slug}`),
         openGraph: {
-          title: a.title,
-          description: a.excerpt,
+          title: a.seoTitle ?? a.title,
+          description: a.seoDescription ?? a.excerpt,
           type: "article" as const,
           publishedTime: a.date,
         },
@@ -47,9 +49,17 @@ export default async function ArticlePage({
         <h1>{a.title}</h1>
         <p className="article-lead">{a.excerpt}</p>
         <div className="article-meta">
-          <time dateTime={a.date}>03 October 2026</time>
-          <span>Deepsara Patient Resources · Educational draft</span>
+          <span>By {a.author}</span>
+          <time dateTime={a.date}>{formatArticleDate(a.date)}</time>
         </div>
+        <Image
+          className="article-featured-image"
+          src={a.featuredImage}
+          alt={a.featuredImageAlt}
+          width={1200}
+          height={675}
+          priority
+        />
         {t && (
           <section>
             <h2>Understanding {t.short}</h2>

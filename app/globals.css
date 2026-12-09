@@ -1071,6 +1071,19 @@ svg {
   stroke-width: 1;
   color: #528978;
 }
+.blog-art-image {
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+.blog-card:hover .blog-art-image {
+  transform: scale(1.04);
+}
+.blog-art-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 55, 65, 0.02), rgba(13, 55, 65, 0.55));
+  z-index: 1;
+}
 .blog-art > span {
   position: absolute;
   bottom: 20px;
@@ -1078,6 +1091,7 @@ svg {
   color: #436c5b;
   font-size: 13px;
   letter-spacing: 1px;
+  z-index: 2;
 }
 .art-1 {
   background: #e9edf1;
@@ -1534,6 +1548,28 @@ svg {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   font-size: 12px;
+  color: var(--muted);
+}
+.article-featured-image {
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 28px;
+}
+.empty-state {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f7faf7;
+  padding: 56px 28px;
+  text-align: center;
+}
+.empty-state h2 {
+  margin: 0 0 10px;
+}
+.empty-state p {
+  margin: 0;
   color: var(--muted);
 }
 .contact-grid {

@@ -18,8 +18,8 @@ export default function Blog() {
         <BlogBrowser />
         <p className="care-note">
           Articles provide general information and do not replace individual
-          medical advice. Draft clinic resources published 03 October 2026;
-          clinical review is required before public launch.
+          medical advice. If you have urgent or severe symptoms, seek prompt
+          medical care.
         </p>
       </section>
       <CTASection />
