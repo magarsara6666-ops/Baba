@@ -12,7 +12,7 @@ export const clinic = {
     "Morning: 7:00–8:00 AM · Evening: 5:00–7:00 PM",
   websiteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://deepsara.magarsara.com",
+    "https://www.magarsara.com",
   googleMapsUrl: process.env.NEXT_PUBLIC_MAPS_URL || "",
   mapsEmbedUrl: process.env.NEXT_PUBLIC_MAPS_EMBED_URL || "",
   doctorName: "Dr Deepak Thapa Magar",
