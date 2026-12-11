@@ -24,7 +24,7 @@ import {
 } from "@/lib/content";
 import { Action, Actions } from "./actions";
 import { Logo } from "./header";
-const DOCTOR_PHOTO = "/images/dr-deepak-hero-approved.png";
+const DOCTOR_PHOTO = "/images/dr-deepak-hero-approved.webp";
 export function SectionHeading({
   eyebrow,
   title,
@@ -351,9 +351,8 @@ export function BlogCard({
   return (
     <article className="blog-card">
       <Link
-        tabIndex={-1}
-        aria-hidden="true"
         href={`/blog/${article.slug}`}
+        aria-label={`Read ${article.title}`}
         className={`blog-art art-${index % 3}`}
       >
         <Image

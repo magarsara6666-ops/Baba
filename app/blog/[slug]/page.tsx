@@ -58,7 +58,7 @@ export default async function ArticlePage({
           alt={a.featuredImageAlt}
           width={1200}
           height={675}
-          priority
+          priority={slug === "fistula-fissure-treatment" || slug === "laser-varicose-vein-treatment"}
         />
         {t && (
           <section>

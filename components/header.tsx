@@ -29,7 +29,7 @@ export function Logo() {
       <span className="logo-art logo-art-full" aria-hidden="true">
         <Image
           className="logo-image logo-user-image"
-          src="/images/deepsara-logo-transparent.png"
+          src="/images/deepsara-logo-transparent.webp"
           alt={clinic.name}
           width={640}
           height={320}

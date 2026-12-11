@@ -190,7 +190,7 @@ export const articles: Article[] = [
       "Understand the difference between an anal fistula and fissure, common symptoms, diagnosis and treatment options.",
     date: "2026-12-11",
     author: "Dr Deepak Thapa Magar",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     seoTitle: "Fistula / Fissure Treatment | Deepsara Clinic",
     seoDescription:
@@ -284,7 +284,7 @@ export const articles: Article[] = [
       "Learn how laser treatment for varicose vein concerns is assessed, what the procedure involves and which questions to ask before deciding.",
     date: "2026-12-09",
     author: "Dr Deepak Thapa Magar",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     seoTitle: "Laser Treatment for Varicose Vein | Deepsara Clinic",
     seoDescription:
@@ -329,7 +329,7 @@ export const articles: Article[] = [
       "A clear introduction to vein concerns and the value of a professional assessment.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     seoTitle: "Understanding Varicose Veins | Deepsara Clinic",
     seoDescription:
@@ -354,7 +354,7 @@ export const articles: Article[] = [
       "A short guide to itching, swelling, discomfort and bleeding, and when to seek advice.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     treatment: "piles-hemorrhoids",
     sections: [
@@ -376,7 +376,7 @@ export const articles: Article[] = [
       "A simple introduction to anal fissures, common symptoms and available treatment options.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     treatment: "fistula-fissure",
     sections: [
@@ -401,7 +401,7 @@ export const articles: Article[] = [
     excerpt: "What to discuss when seeking guidance for a possible fistula.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     treatment: "fistula-fissure",
     sections: [
@@ -423,7 +423,7 @@ export const articles: Article[] = [
       "A practical checklist for understanding suitability, risks and alternatives.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar discussing treatment options",
     sections: [
       {
@@ -443,7 +443,7 @@ export const articles: Article[] = [
     excerpt: "Simple ways to prepare for a private, productive conversation.",
     date: "2026-10-03",
     author: "Deepsara Clinic Team",
-    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImage: "/images/dr-deepak-hero-approved.webp",
     featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
     sections: [
       {
