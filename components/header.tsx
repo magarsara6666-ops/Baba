@@ -33,6 +33,7 @@ export function Logo() {
           alt={clinic.name}
           width={640}
           height={320}
+          sizes="(max-width: 800px) 160px, 240px"
           priority
         />
       </span>

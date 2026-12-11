@@ -104,7 +104,11 @@ export function ServiceCard({ t, index }: { t: Treatment; index: number }) {
       </div>
       <h3>{t.name}</h3>
       <p>{t.description}</p>
-      <Link className="text-link" href={`/services/${t.slug}`}>
+      <Link
+        className="text-link"
+        href={`/services/${t.slug}`}
+        aria-label={`Learn more about ${t.name}`}
+      >
         Learn More
         <ArrowUpRight size={18} />
       </Link>
@@ -165,7 +169,11 @@ export function TreatmentGuide() {
                   <dd>{t.approaches}</dd>
                 </div>
               </dl>
-              <Link className="text-link" href={`/services/${t.slug}`}>
+              <Link
+                className="text-link"
+                href={`/services/${t.slug}`}
+                aria-label={`View ${t.short} treatment details`}
+              >
                 View {t.short} Treatment
                 <ArrowUpRight size={18} />
               </Link>
