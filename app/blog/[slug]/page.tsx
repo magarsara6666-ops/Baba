@@ -94,6 +94,11 @@ export default async function ArticlePage({
           <section key={s.heading}>
             <h2>{s.heading}</h2>
             <p>{s.text}</p>
+            {s.items && (
+              <ul>
+                {s.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            )}
           </section>
         ))}
         <aside className="medical-note">

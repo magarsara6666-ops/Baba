@@ -171,7 +171,7 @@ export type Article = {
   featuredImageAlt: string;
   seoTitle?: string;
   seoDescription?: string;
-  sections: { heading: string; text: string }[];
+  sections: { heading: string; text: string; items?: string[] }[];
   treatment?: string;
 };
 export const formatArticleDate = (date: string) =>
@@ -182,6 +182,100 @@ export const formatArticleDate = (date: string) =>
     timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));
 export const articles: Article[] = [
+  {
+    slug: "fistula-fissure-treatment",
+    title: "Fistula / Fissure Treatment: Symptoms, Diagnosis and Care Options",
+    category: "Fistula / Fissure",
+    excerpt:
+      "Understand the difference between an anal fistula and fissure, common symptoms, diagnosis and treatment options.",
+    date: "2026-12-11",
+    author: "Dr Deepak Thapa Magar",
+    featuredImage: "/images/dr-deepak-hero-approved.png",
+    featuredImageAlt: "Dr Deepak Thapa Magar at Deepsara Clinic",
+    seoTitle: "Fistula / Fissure Treatment | Deepsara Clinic",
+    seoDescription:
+      "Learn the difference between fistula and fissure, common symptoms, diagnosis and treatment options at Deepsara MultiSPECIALITY Clinic.",
+    treatment: "fistula-fissure",
+    sections: [
+      {
+        heading: "What is an anal fissure?",
+        text: "An anal fissure is a small tear in the skin or lining near the anus. It may develop after passing a hard stool, constipation or repeated diarrhoea.",
+        items: [
+          "Sharp pain during bowel movements",
+          "Burning pain that continues afterward",
+          "Bright-red blood on toilet paper or in the toilet",
+          "Spasm or tightness around the anal muscles",
+        ],
+      },
+      {
+        heading: "What is an anal fistula?",
+        text: "An anal fistula is a small channel between the bowel and the skin near the anus. It commonly develops after an anal abscess drains but leaves a tunnel behind.",
+        items: [
+          "Repeated swelling near the anus",
+          "Throbbing or constant pain",
+          "Pus, blood or unpleasant-smelling discharge",
+          "Skin irritation",
+          "Fever or redness if an abscess is present",
+        ],
+      },
+      {
+        heading: "Fistula and fissure: what is the difference?",
+        text: "A fissure is a tear. A fistula is a tunnel, often linked to a previous infection. Severe pain during and after passing stool with bright-red bleeding may occur with a fissure. Repeated discharge from a small opening near the anus may suggest a fistula. Symptoms can overlap with piles, abscesses and other conditions, so self-diagnosis is unreliable.",
+      },
+      {
+        heading: "How is the problem diagnosed?",
+        text: "During a consultation, the clinician may ask about your symptoms, bowel habits, previous abscesses or procedures, bowel conditions and any changes in bowel control. A gentle examination may be enough for some fissures. Fistulas may need imaging or examination under anaesthesia. The right treatment depends on the diagnosis, location and your general health.",
+      },
+      {
+        heading: "Fistula / fissure treatment options",
+        text: "Treatment is selected according to the condition and your examination findings.",
+      },
+      {
+        heading: "Treatment for an anal fissure",
+        text: "A clinician may recommend measures to keep stools soft, warm baths, prescription creams or a procedure if the fissure is persistent or keeps returning. Do not use prescription creams or laxatives without appropriate medical advice.",
+        items: [
+          "Fibre and fluids to help keep stools soft",
+          "Treatment for constipation",
+          "Warm baths for comfort",
+          "Prescription creams that support healing or relax the anal muscles",
+          "A procedure or surgery for selected persistent fissures",
+        ],
+      },
+      {
+        heading: "Treatment for an anal fistula",
+        text: "Fistula treatment may involve treating an abscess or active infection, a fistulotomy for selected fistulas, a seton or another staged procedure. Other techniques are chosen according to the fistula’s path and the muscles involved. Laser or minimally invasive treatment may suit some patients, but it is not appropriate for every fistula or fissure.",
+        items: [
+          "Treatment of an abscess or active infection",
+          "Fistulotomy for selected fistulas",
+          "A seton or another staged procedure",
+          "Sphincter-preserving techniques when clinically appropriate",
+        ],
+      },
+      {
+        heading: "When should you seek medical advice?",
+        text: "Arrange a consultation if you have persistent pain, bleeding, discharge, a recurring lump or symptoms that interfere with work and daily life. Seek urgent medical care for severe pain with fever or chills, rapidly increasing swelling, heavy bleeding, black stools or feeling very unwell.",
+      },
+      {
+        heading: "Practical steps while waiting for assessment",
+        text: "These steps may improve comfort, but they do not replace diagnosis or treatment.",
+        items: [
+          "Drink enough water",
+          "Include fibre-rich foods if they suit you",
+          "Avoid straining or delaying bowel movements",
+          "Keep the area gently clean and dry",
+          "Do not squeeze a lump or try to drain it yourself",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        text: "Many fissures improve with non-surgical care. Fistulas more often require a procedure, but the recommended approach depends on the individual case. Piles, fissures, abscesses and fistulas can all cause pain or bleeding, so an examination is important. Laser or minimally invasive treatment may be considered in selected cases, but suitability must be assessed by a surgeon. Recurrent pain, bleeding, swelling or discharge deserves professional assessment.",
+      },
+      {
+        heading: "Book a consultation",
+        text: "At DEEPSARA MultiSPECIALITY AND LASER CLINIC, Dr Deepak Thapa Magar can discuss your symptoms, examine the problem and explain suitable treatment options. Book a consultation to begin a private conversation.",
+      },
+    ],
+  },
   {
     slug: "laser-varicose-vein-treatment",
     title: "Laser Treatment for Varicose Vein: What Patients Should Know",
