@@ -25,10 +25,7 @@ export const consultationSchema = z
         (v) => v.replace(/\D/g, "").length >= 7,
         "Enter a valid phone number.",
       ),
-    email: z.union([
-      z.literal(""),
-      z.string().email("Enter a valid email address.").max(254),
-    ]),
+    email: z.string().email("Enter a valid email address.").max(254),
     problem: z
       .string()
       .trim()

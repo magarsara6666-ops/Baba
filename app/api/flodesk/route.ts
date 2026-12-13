@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const FLODESK_FORM_URL =
-  "https://form.flodesk.com/forms/6ae5a87c6e4a3ea82039839a/submit";
+  "https://form.flodesk.com/forms/6b1d76a90e2cf015f9feadb4/submit";
 
 type FlodeskPayload = {
   name?: string;
@@ -31,20 +31,19 @@ export async function POST(request: Request) {
 
   const nameParts = (payload.name?.trim() ?? "").split(/\s+/).filter(Boolean);
   const firstName = nameParts.shift() ?? "";
-  const form = new URLSearchParams({
-    firstName,
-    email,
-    "fields.whatsappNumber": payload.phone?.trim() ?? "",
-    "fields.anythingYouWantToSay": [
-      payload.age?.trim() ? `Age: ${payload.age.trim()}` : "",
-      payload.sex?.trim() ? `Sex: ${payload.sex.trim()}` : "",
-      payload.problem?.trim() ? `Problem: ${payload.problem.trim()}` : "",
-    ]
+  const form = new URLSearchParams();
+  form.append("firstName", firstName);
+  form.append("email", email);
+  form.append("fields.", payload.phone?.trim() ?? "");
+  form.append("fields.", payload.age?.trim() ?? "");
+  form.append("fields.", payload.sex?.trim() ?? "");
+  form.append(
+    "fields.",
+    [payload.problem?.trim(), payload.time?.trim() ? `Preferred time: ${payload.time.trim()}` : ""]
       .filter(Boolean)
       .join(" | "),
-    "fields.preferredConsultationTime": payload.time?.trim() ?? "",
-    confirm_email_address: "",
-  });
+  );
+  form.append("confirm_email_address", "");
 
   try {
     const response = await fetch(FLODESK_FORM_URL, {
