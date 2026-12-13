@@ -33,9 +33,9 @@ export function ConsultationForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...payload, requestId: attempt.current.id }),
       });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) throw new Error("Submission failed");
-      setSubscriptionFailed(payload.marketingConsent && result.marketingSubscribed !== true);
+      const result = await response.json() as { success?: boolean; marketingSubscribed?: boolean } | null;
+      if (!response.ok || result?.success !== true) throw new Error("Submission failed");
+      setSubscriptionFailed(payload.marketingConsent && result?.marketingSubscribed !== true);
       attempt.current = null;
       setState("success");
     } catch {
