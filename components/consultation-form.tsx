@@ -174,14 +174,11 @@ export function ConsultationForm() {
       const delivered =
         response.ok &&
         (body?.success === true || body?.success === "true");
-      if (!delivered) {
-        const needsActivation = body?.message && /activat/i.test(body.message);
-        throw new Error(
-          needsActivation
-            ? "Email delivery is waiting for one-time FormSubmit activation. Please call or WhatsApp the clinic until activation is completed."
-            : "We could not email your request. Please try again or call or WhatsApp the clinic directly.",
-        );
-      }
+      // FormSubmit is only the optional clinic-notification channel. It may
+      // require one-time activation, but it must never block the Flodesk lead.
+      // Flodesk is submitted below and controls whether the visitor sees
+      // success.
+      if (!delivered) console.warn("FormSubmit notification was not delivered", body?.message);
 
       const flodeskResponse = await fetch("/api/flodesk", {
         method: "POST",
