@@ -2,8 +2,7 @@ export const clinic = {
   name: "DEEPSARA MULTISPECIALITY AND LASER CLINIC",
   phone: process.env.NEXT_PUBLIC_CLINIC_PHONE || "9855087612",
   whatsapp: process.env.NEXT_PUBLIC_CLINIC_WHATSAPP || "9855087612",
-  email:
-    process.env.NEXT_PUBLIC_CLINIC_EMAIL || "deepsaraclinic@magarsara.com",
+  email: "deepsaraclinic@magarsara.com",
   address:
     process.env.NEXT_PUBLIC_CLINIC_ADDRESS ||
     "Balmandir Road, Bharatpur-10, Chitwan",
