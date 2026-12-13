@@ -17,6 +17,7 @@ import { z } from "zod";
 
 type MetaPixelWindow = Window & {
   fbq?: (...args: unknown[]) => void;
+  fd?: (...args: unknown[]) => void;
 };
 export function ConsultationForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -26,6 +27,35 @@ export function ConsultationForm() {
   const [serverError, setServerError] = useState("");
   const started = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const flodeskSubmitRef = useRef(false);
+  useEffect(() => {
+    const win = window as MetaPixelWindow;
+    if (!win.fd) {
+      const fd = (...args: unknown[]) => {
+        (fd as typeof fd & { q?: unknown[] }).q = (fd as typeof fd & { q?: unknown[] }).q || [];
+        (fd as typeof fd & { q?: unknown[] }).q?.push(args);
+      };
+      win.fd = fd;
+    }
+    const handle = () =>
+      win.fd?.("form:handle", {
+        formId: "6b1d76a90e2cf015f9feadb4",
+        rootEl: ".ff-6b1d76a90e2cf015f9feadb4",
+      });
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[data-flodesk-universal="true"]',
+    );
+    if (existing) {
+      handle();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://assets.flodesk.com/universal.js";
+    script.async = true;
+    script.dataset.flodeskUniversal = "true";
+    script.onload = handle;
+    document.head.appendChild(script);
+  }, []);
   useEffect(() => {
     const modelContext = (
       document as Document & {
@@ -117,6 +147,10 @@ export function ConsultationForm() {
     return () => lifecycle.abort();
   }, []);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
+    if (flodeskSubmitRef.current) {
+      flodeskSubmitRef.current = false;
+      return;
+    }
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
@@ -161,7 +195,8 @@ export function ConsultationForm() {
       });
       form.action = "https://form.flodesk.com/forms/6b1d76a90e2cf015f9feadb4/submit";
       form.method = "post";
-      HTMLFormElement.prototype.submit.call(form);
+      flodeskSubmitRef.current = true;
+      form.requestSubmit();
       return;
 
       /* The clinic notification channel is retained below for reference, but
@@ -272,7 +307,7 @@ export function ConsultationForm() {
     <form
       ref={formRef}
       noValidate
-      className="consultation-form"
+      className="consultation-form ff-6b1d76a90e2cf015f9feadb4"
       onSubmit={submit}
       onFocus={() => {
         if (!started.current) {
