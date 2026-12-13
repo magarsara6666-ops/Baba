@@ -140,6 +140,32 @@ export function ConsultationForm() {
     setErrors({});
     setState("loading");
     try {
+      const firstName = result.data.name.trim().split(/\s+/)[0] ?? "";
+      const flodeskFields: Array<[string, string]> = [
+        ["firstName", firstName],
+        ["fields.", result.data.phone],
+        ["fields.", result.data.age],
+        ["fields.", result.data.sex],
+        [
+          "fields.",
+          `${result.data.problem} | Preferred contact: ${result.data.method} | Preferred time: ${result.data.time} | Address: ${result.data.address}`,
+        ],
+        ["confirm_email_address", ""],
+      ];
+      flodeskFields.forEach(([name, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      });
+      form.action = "https://form.flodesk.com/forms/6b1d76a90e2cf015f9feadb4/submit";
+      form.method = "post";
+      HTMLFormElement.prototype.submit.call(form);
+      return;
+
+      /* The clinic notification channel is retained below for reference, but
+         Flodesk is now the authoritative form submission. */
       const response = await fetch(
         `https://formsubmit.co/ajax/${clinic.email}`,
         {
