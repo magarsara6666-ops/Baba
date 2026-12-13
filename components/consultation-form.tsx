@@ -304,20 +304,18 @@ export function ConsultationForm() {
       </div>
     );
   return (
-    <div className="ff-6b1d76a90e2cf015f9feadb4" data-ff-el="root">
-      <form
-        ref={formRef}
-        noValidate
-        className="consultation-form ff-6b1d76a90e2cf015f9feadb4__form"
-        data-ff-el="form"
-        onSubmit={submit}
-        onFocus={() => {
-          if (!started.current) {
-            track("consultation_form_start");
-            started.current = true;
-          }
-        }}
-      >
+    <form
+      ref={formRef}
+      noValidate
+      className="consultation-form ff-6b1d76a90e2cf015f9feadb4"
+      onSubmit={submit}
+      onFocus={() => {
+        if (!started.current) {
+          track("consultation_form_start");
+          started.current = true;
+        }
+      }}
+    >
       <div className="form-intro">
         <span className="eyebrow">LET’S START A CONVERSATION</span>
         <h2>Request a Free Consultation</h2>
@@ -497,7 +495,6 @@ export function ConsultationForm() {
         <LockKeyhole size={14} /> Your request is for a callback, not a
         confirmed appointment.
       </p>
-      </form>
-    </div>
+    </form>
   );
 }
