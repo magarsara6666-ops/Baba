@@ -14,129 +14,28 @@ import { consultationSchema } from "@/lib/consultation";
 import { track } from "@/lib/analytics";
 import { z } from "zod";
 
-type MetaPixelWindow = Window & {
-  fbq?: (...args: unknown[]) => void;
-};
+import { useRef, useState, type FormEvent } from "react";
+import { CheckCircle2, LockKeyhole, LoaderCircle, ArrowUpRight } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { clinic } from "@/lib/clinic";
+
 export function ConsultationForm() {
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [state, setState] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
-  const [serverError, setServerError] = useState("");
-  const started = useRef(false);
-  const formRef = useRef<HTMLFormElement>(null);
-  useEffect(() => {
-    const modelContext = (
-      document as Document & {
-        modelContext?: {
-          registerTool: (
-            tool: unknown,
-            options: { signal: AbortSignal },
-          ) => void | Promise<void>;
-        };
-      }
-    ).modelContext;
-    if (!modelContext?.registerTool) return;
-    const lifecycle = new AbortController();
-    const schema = z
-      .object({
-        problem: z.enum([
-          "Varicose Veins",
-          "Fistula / Fissure",
-          "Piles / Hemorrhoids",
-          "Other",
-        ]),
-        method: z.enum(["Phone", "WhatsApp", "Email"]).optional(),
-        time: z
-          .enum(["Any time", "Morning", "Afternoon", "Evening"])
-          .optional(),
-      })
-      .strict();
-    try {
-      void Promise.resolve(
-        modelContext.registerTool(
-          {
-            name: "prepare_consultation_request",
-            title: "Prepare consultation request",
-            description:
-              "Stage the broad concern and contact preference in the visible consultation form. Does not submit, contact the clinic, or confirm an appointment. The visitor must enter contact details and consent before submission.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                problem: {
-                  type: "string",
-                  enum: [
-                    "Varicose Veins",
-                    "Fistula / Fissure",
-                    "Piles / Hemorrhoids",
-                    "Other",
-                  ],
-                },
-                method: {
-                  type: "string",
-                  enum: ["Phone", "WhatsApp", "Email"],
-                },
-                time: {
-                  type: "string",
-                  enum: ["Any time", "Morning", "Afternoon", "Evening"],
-                },
-              },
-              required: ["problem"],
-              additionalProperties: false,
-            },
-            annotations: { readOnlyHint: false, untrustedContentHint: false },
-            async execute(input: unknown) {
-              const parsed = schema.safeParse(input);
-              if (!parsed.success) return { status: "invalid_input" };
-              const form = formRef.current;
-              if (!form) return { status: "form_unavailable" };
-              for (const [key, value] of Object.entries(parsed.data)) {
-                const field = form.elements.namedItem(key);
-                if (
-                  field instanceof HTMLSelectElement ||
-                  field instanceof HTMLInputElement ||
-                  field instanceof HTMLTextAreaElement
-                )
-                  field.value = value;
-              }
-              form.scrollIntoView({ block: "center" });
-              return {
-                status: "prepared",
-                submitted: false,
-                problem: parsed.data.problem,
-              };
-            },
-          },
-          { signal: lifecycle.signal },
-        ),
-      ).catch(() => {});
-    } catch {
-      /* Unsupported implementations leave the visible form available. */
-    }
-    return () => lifecycle.abort();
-  }, []);
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const f = new FormData(form);
-    const values = Object.fromEntries(f);
-    const result = consultationSchema.safeParse({
-      ...values,
-      consent: f.get("consent") === "on",
-    });
-    if (!result.success) {
-      const next: Record<string, string> = {};
-      result.error.issues.forEach((x) => {
-        next[String(x.path[0])] = x.message;
-      });
-      setErrors(next);
-      setTimeout(
-        () => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
-        0,
-      );
-      return;
-    }
-    setErrors({});
+  const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [subscriptionFailed, setSubscriptionFailed] = useState(false);
+  const attempt = useRef<{ fingerprint: string; id: string } | null>(null);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (state === "loading") return;
+    const data = new FormData(event.currentTarget);
+    const payload = {
+      name: String(data.get("name") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      consent: data.get("consent") === "on",
+      marketingConsent: data.get("marketingConsent") === "on",
+      website: String(data.get("website") ?? ""),
+    };
     setState("loading");
     try {
       const response = await fetch("/api/consultation", {
@@ -158,183 +57,37 @@ export function ConsultationForm() {
       setState("error");
     }
   }
-  const attrs = (name: string) => ({
-    id: name,
-    name,
-    "aria-invalid": !!errors[name],
-    "aria-describedby": errors[name] ? `${name}-error` : undefined,
-  });
-  const error = (name: string) =>
-    errors[name] && (
-      <span id={`${name}-error`} className="field-error">
-        {errors[name]}
-      </span>
-    );
-  if (state === "success")
+
+  if (state === "success") {
     return (
       <div className="form-success" role="status">
-        <CheckCircle2 size={48} />
-        <h2>Thank you.</h2>
-        <p>
-          We’ve received your consultation request. Our team will contact you
-          regarding the next steps.
-        </p>
-        <Button className="btn btn-primary" onClick={() => setState("idle")}>
-          Send another request
-        </Button>
+        <CheckCircle2 size={42} />
+        <h2>Thank you for your request!</h2>
+        <p>Your consultation request has been received for follow-up. Please check your email for confirmation.</p>
+        <p>This is not a confirmed appointment.</p>
+        {subscriptionFailed && <p>Your consultation request was sent, but we could not subscribe you to clinic updates.</p>}
+        <Button className="btn btn-primary" onClick={() => setState("idle")}>Send another request</Button>
       </div>
     );
+  }
+
   return (
-    <form
-      ref={formRef}
-      noValidate
-      className="consultation-form"
-      onSubmit={submit}
-      onFocus={() => {
-        if (!started.current) {
-          track("consultation_form_start");
-          started.current = true;
-        }
-      }}
-    >
+    <form className="consultation-form" onSubmit={submit} aria-busy={state === "loading"}>
       <div className="form-intro">
         <span className="eyebrow">LET’S START A CONVERSATION</span>
         <h2>Request a Free Consultation</h2>
-        <p>
-          Complete this short form. Our team will use your details only to
-          respond to your consultation request.
-        </p>
+        <p>Share your name and email so our team can contact you. Please discuss medical details directly with the clinic.</p>
       </div>
-      <fieldset className="form-section">
-        <legend>
-          <span>1</span> Patient details
-        </legend>
-        <div className="form-grid">
-          <div>
-            <label htmlFor="name">
-              Full Name <span>*</span>
-            </label>
-            <Input
-              {...attrs("name")}
-              autoComplete="name"
-              maxLength={100}
-              required
-              placeholder="Your full name"
-            />
-            {error("name")}
-          </div>
-          <div>
-            <label htmlFor="phone">
-              Phone Number <span>*</span>
-            </label>
-            <Input
-              {...attrs("phone")}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              required
-              maxLength={20}
-              placeholder="Include your country code"
-            />
-            {error("phone")}
-          </div>
-          <div>
-            <label htmlFor="age">
-              Age <span>*</span>
-            </label>
-            <Input
-              {...attrs("age")}
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={120}
-              required
-              placeholder="Age"
-            />
-            {error("age")}
-          </div>
-          <div>
-            <label htmlFor="sex">
-              Sex <span>*</span>
-            </label>
-            <NativeSelect {...attrs("sex")} defaultValue="" required>
-              <option value="" disabled>
-                Select an option
-              </option>
-              {["Female", "Male", "Other", "Prefer not to say"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </NativeSelect>
-            {error("sex")}
-          </div>
-          <div className="full">
-            <label htmlFor="address">
-              Address <span>*</span>
-            </label>
-            <Input
-              {...attrs("address")}
-              autoComplete="street-address"
-              maxLength={250}
-              required
-              placeholder="Your address"
-            />
-            {error("address")}
-          </div>
-          <div className="full">
-            <label htmlFor="email">
-              Email <span>*</span>
-            </label>
-            <Input
-              {...attrs("email")}
-              autoComplete="email"
-              type="email"
-              inputMode="email"
-              maxLength={254}
-              placeholder="you@example.com"
-            />
-            {error("email")}
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset className="form-section">
-        <legend>
-          <span>2</span> Consultation details
-        </legend>
+      <fieldset className="form-section" disabled={state === "loading"}>
+        <legend>Your contact details</legend>
         <div className="form-grid">
           <div className="full">
-            <label htmlFor="problem">
-              Problem / Concern <span>*</span>
-            </label>
-            <Textarea
-              {...attrs("problem")}
-              maxLength={500}
-              rows={4}
-              required
-              placeholder="Briefly describe your problem or select the service you want to discuss"
-            />
-            <p className="form-help">
-              Please keep this brief. Do not include medical reports or
-              identification numbers.
-            </p>
-            {error("problem")}
+            <label htmlFor="name">Full name <span>*</span></label>
+            <Input id="name" name="name" autoComplete="name" required minLength={2} maxLength={100} placeholder="Your full name" />
           </div>
-          <div>
-            <label htmlFor="method">Preferred Contact Method</label>
-            <NativeSelect {...attrs("method")} defaultValue="Phone">
-              {["Phone", "WhatsApp", "Email"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </NativeSelect>
-          </div>
-          <div>
-            <label htmlFor="time">Preferred Consultation Time</label>
-            <NativeSelect {...attrs("time")} defaultValue="Any time">
-              <option>Any time</option>
-              <option>Morning</option>
-              <option>Afternoon</option>
-              <option>Evening</option>
-            </NativeSelect>
+          <div className="full">
+            <label htmlFor="email">Email address <span>*</span></label>
+            <Input id="email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" />
           </div>
         </div>
       </fieldset>
@@ -343,39 +96,18 @@ export function ConsultationForm() {
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="consent">
-        <input {...attrs("consent")} type="checkbox" required />
-        <span>
-          I agree to be contacted by {clinic.name} regarding my consultation
-          request. <a href="/privacy-policy">Privacy Policy</a>
-        </span>
+        <input name="consent" type="checkbox" required disabled={state === "loading"} />
+        <span>I agree to be contacted by {clinic.name} regarding my consultation request. <a href="/privacy-policy">Privacy Policy</a></span>
       </label>
-      {error("consent")}
-      {state === "error" && (
-        <p className="form-error" role="alert">
-          {serverError}
-        </p>
-      )}
-      <Button
-        disabled={state === "loading"}
-        className="btn btn-primary form-submit"
-        type="submit"
-      >
-        {state === "loading" ? (
-          <>
-            <LoaderCircle className="spin" />
-            Sending your request…
-          </>
-        ) : (
-          <>
-            Request Free Consultation
-            <ArrowUpRight size={18} />
-          </>
-        )}
+      <label className="consent">
+        <input name="marketingConsent" type="checkbox" disabled={state === "loading"} />
+        <span>I would also like to receive clinic news and updates by email (optional). I can unsubscribe anytime.</span>
+      </label>
+      {state === "error" && <p className="form-error" role="alert">We could not confirm your submission. Please try again or contact the clinic directly.</p>}
+      <Button disabled={state === "loading"} className="btn btn-primary form-submit" type="submit">
+        {state === "loading" ? <><LoaderCircle className="spin" /> Sending your request…</> : <>Request Free Consultation <ArrowUpRight size={18} /></>}
       </Button>
-      <p className="form-help">
-        <LockKeyhole size={14} /> Your request is for a callback, not a
-        confirmed appointment.
-      </p>
+      <p className="form-help"><LockKeyhole size={14} /> Your request is for follow-up, not a confirmed appointment.</p>
     </form>
   );
 }
