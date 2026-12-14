@@ -1,17 +1,10 @@
 import { z } from "zod";
+import { consultationSchema } from "@/lib/consultation";
 
-const inputSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(254),
-  consent: z.literal(true),
-  marketingConsent: z.boolean().default(false),
-  website: z.string().max(0).optional(),
-  requestId: z.string().uuid(),
-});
+
 
 const clinicEmail = "deepsaraclinic@magarsara.com";
 const from = "Deepsara Clinic <consultation@send.magarsara.com>";
-const groupId = "206755916341576771";
 
 // Best-effort per-instance limits. No patient details are logged.
 const attempts = new Map<string, { count: number; until: number }>();
@@ -51,20 +44,46 @@ export async function POST(request: Request) {
   } catch {
     return json({ error: "Invalid request." }, 400);
   }
-  const parsed = inputSchema.safeParse(body);
-  if (!parsed.success) return json({ error: "Please check your name, email and consent." }, 400);
 
-  const { name, email, marketingConsent, requestId } = parsed.data;
-  if (/[\r\n]/.test(name)) return json({ error: "Please enter a valid name." }, 400);
+  const parsed = inputSchema.safeParse(body);
+  if (!parsed.success)
+    return json({ error: "Please check all required fields and your consent." }, 400);
+
+  const { requestId, ...submission } = parsed.data;
+  const { name, email, phone, age, sex, address, problem, method, time } = submission;
+  if (/[\r\n]/.test(name) || /[\r\n]/.test(email))
+    return json({ error: "Please enter valid contact details." }, 400);
+
   const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (!allow("ip:" + ip, 10) || !allow("email:" + email.toLowerCase(), 3))
     return json({ error: "Too many requests. Please wait a minute and try again." }, 429);
 
   const resendKey = process.env.RESEND_API_KEY;
-  if (!resendKey) return json({ error: "Email service is not ready. Please contact the clinic directly." }, 503);
+  if (!resendKey)
+    return json({ error: "Email service is not ready. Please contact the clinic directly." }, 503);
+
+  // The patient-intake details are sent only to the clinic's stated inbox.
+  // The visitor confirmation contains no clinical details, and nothing is sent to MailerLite.
+  const clinicMessage = [
+    "A visitor requested a free consultation. Please contact them regarding next steps.",
+    "",
+    "Patient details",
+    "Name: " + name,
+    "Phone: " + phone,
+    "Age: " + age,
+    "Sex: " + sex,
+    "Address: " + address,
+    "Email: " + email,
+    "",
+    "Consultation details",
+    "Problem / concern: " + problem,
+    "Preferred contact method: " + method,
+    "Preferred consultation time: " + time,
+    "",
+    "Consent to be contacted for this consultation: Yes",
+  ].join("\n");
 
   try {
-    // Batch acceptance and idempotency prevent a partial or duplicate send on retries.
     const response = await fetch("https://api.resend.com/emails/batch", {
       method: "POST",
       headers: {
@@ -74,14 +93,18 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify([
         {
-          from, to: [clinicEmail], reply_to: email,
-          subject: "New consultation request — Deepsara Clinic",
-          text: "A visitor has requested a consultation.\n\nName: " + name + "\nEmail: " + email + "\n\nPlease contact the visitor directly to arrange next steps. Do not request clinical information over unsecured email.",
+          from,
+          to: [clinicEmail],
+          reply_to: email,
+          subject: "New Free Consultation Request — Deepsara Clinic",
+          text: clinicMessage,
         },
         {
-          from, to: [email], reply_to: clinicEmail,
+          from,
+          to: [email],
+          reply_to: clinicEmail,
           subject: "Thank you for contacting Deepsara Clinic",
-          text: "Hello " + name + ",\n\nThank you for requesting a consultation with Deepsara Multispeciality and Laser Clinic. Our team will contact you to arrange next steps. This message is an acknowledgement, not a confirmed appointment. Please do not send medical information by unsecured email.\n\nDeepsara Clinic",
+          text: "Hello " + name + ",\n\nThank you for requesting a free consultation with Deepsara Multispeciality and Laser Clinic. Our team will contact you regarding next steps. This message is an acknowledgement, not a confirmed appointment. Please discuss any medical details directly with the clinic.\n\nDeepsara Clinic",
         },
       ]),
       signal: AbortSignal.timeout(12000),
@@ -93,25 +116,5 @@ export async function POST(request: Request) {
     return json({ error: "Email delivery failed. Please try again or contact the clinic directly." }, 502);
   }
 
-  // Marketing consent is optional and separate. Never send clinical details,
-  // phone numbers, addresses or consultation preferences to MailerLite.
-  let marketingSubscribed = false;
-  if (marketingConsent && process.env.MAILERLITE_API_TOKEN) {
-    try {
-      const response = await fetch("https://connect.mailerlite.com/api/subscribers", {
-        method: "POST",
-        headers: {
-          Authorization: "Bearer " + process.env.MAILERLITE_API_TOKEN,
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ email, fields: { name }, groups: [groupId] }),
-        signal: AbortSignal.timeout(8000),
-      });
-      marketingSubscribed = response.ok;
-    } catch {
-      // A marketing signup failure must not cause a second consultation email.
-    }
-  }
-  return json({ success: true, marketingSubscribed });
+  return json({ success: true });
 }
