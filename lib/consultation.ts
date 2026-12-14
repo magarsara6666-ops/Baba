@@ -25,24 +25,17 @@ export const consultationSchema = z
         (v) => v.replace(/\D/g, "").length >= 7,
         "Enter a valid phone number.",
       ),
-    email: z.string().email("Enter a valid email address.").max(254),
+    email: z.string().email("Enter a valid email address.").max(254).optional(),
     problem: z
       .string()
       .trim()
       .min(2, "Briefly describe your problem or concern.")
       .max(500, "Keep your problem description under 500 characters."),
-    method: z.enum(["Phone", "WhatsApp", "Email"]),
+    method: z.enum(["Phone", "WhatsApp"]),
     time: z.string().max(100),
     consent: z.literal(true, {
       errorMap: () => ({ message: "Please agree to be contacted." }),
     }),
     website: z.string().max(0),
   })
-  .superRefine((data, ctx) => {
-    if (data.method === "Email" && !data.email)
-      ctx.addIssue({
-        code: "custom",
-        path: ["email"],
-        message: "Add an email address for email contact.",
-      });
-  });
+  .superRefine(() => {});
