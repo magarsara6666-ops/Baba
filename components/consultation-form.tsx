@@ -47,7 +47,7 @@ export function ConsultationForm() {
           "Piles / Hemorrhoids",
           "Other",
         ]),
-        method: z.enum(["Phone", "WhatsApp"]).optional(),
+        method: z.enum(["Phone", "WhatsApp", "Email"]).optional(),
         time: z
           .enum(["Any time", "Morning", "Afternoon", "Evening"])
           .optional(),
@@ -75,7 +75,7 @@ export function ConsultationForm() {
                 },
                 method: {
                   type: "string",
-                  enum: ["Phone", "WhatsApp"],
+                  enum: ["Phone", "WhatsApp", "Email"],
                 },
                 time: {
                   type: "string",
@@ -281,6 +281,21 @@ export function ConsultationForm() {
             />
             {error("address")}
           </div>
+          <div className="full">
+            <label htmlFor="email">
+              Email <span>*</span>
+            </label>
+            <Input
+              {...attrs("email")}
+              autoComplete="email"
+              type="email"
+              inputMode="email"
+              maxLength={254}
+              required
+              placeholder="you@example.com"
+            />
+            {error("email")}
+          </div>
         </div>
       </fieldset>
 
@@ -309,7 +324,7 @@ export function ConsultationForm() {
           <div>
             <label htmlFor="method">Preferred Contact Method</label>
             <NativeSelect {...attrs("method")} defaultValue="Phone">
-              {["Phone", "WhatsApp"].map((x) => (
+              {["Phone", "WhatsApp", "Email"].map((x) => (
                 <option key={x}>{x}</option>
               ))}
             </NativeSelect>
