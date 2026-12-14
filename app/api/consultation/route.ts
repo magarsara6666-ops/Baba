@@ -1,9 +1,7 @@
 import { z } from "zod";
 import { consultationSchema } from "@/lib/consultation";
 
-const inputSchema = consultationSchema.extend({
-  requestId: z.string().uuid(),
-});
+
 
 const clinicEmail = "deepsaraclinic@magarsara.com";
 const from = "Deepsara Clinic <consultation@send.magarsara.com>";
