@@ -225,7 +225,7 @@ export function ConsultationForm() {
           </div>
           <div>
             <label htmlFor="phone">
-              Phone Number <span>*</span>
+              Mobile No. <span>*</span>
             </label>
             <Input
               {...attrs("phone")}
@@ -234,7 +234,7 @@ export function ConsultationForm() {
               autoComplete="tel"
               required
               maxLength={20}
-              placeholder="Include your country code"
+              placeholder="Your mobile number"
             />
             {error("phone")}
           </div>
