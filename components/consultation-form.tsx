@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { consultationSchema } from "@/lib/consultation";
+import { clinic } from "@/lib/clinic";
 import { track } from "@/lib/analytics";
 import { z } from "zod";
 
