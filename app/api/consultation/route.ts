@@ -33,6 +33,35 @@ export async function POST(request: Request) {
     const webhookUrl = process.env.CONSULTATION_WEBHOOK_URL;
     const webhookToken = process.env.CONSULTATION_WEBHOOK_TOKEN;
     const submittedAt = new Date().toISOString();
+    const mailerLiteToken = process.env.MAILERLITE_API_TOKEN;
+    const mailerLiteGroup = process.env.MAILERLITE_GROUP_ID ?? "206755916341576771";
+    if (mailerLiteToken) {
+      const mailerLiteResponse = await fetch(
+        "https://connect.mailerlite.com/api/subscribers",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${mailerLiteToken}`,
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            email: payload.email,
+            fields: {
+              name: payload.name,
+              phone: payload.phone,
+              company: `${payload.sex}, age ${payload.age}, ${payload.address}`,
+              problem: payload.problem,
+              preferred_contact_method: payload.method,
+              preferred_consultation_time: payload.time,
+            },
+            groups: [mailerLiteGroup],
+          }),
+          signal: AbortSignal.timeout(10000),
+        },
+      );
+      if (!mailerLiteResponse.ok) throw new Error("mailerlite");
+    }
     const usesWebhook = Boolean(webhookUrl && webhookToken);
     const response = usesWebhook
       ? await fetch(webhookUrl!, {

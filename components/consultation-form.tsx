@@ -12,7 +12,6 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { consultationSchema } from "@/lib/consultation";
 import { track } from "@/lib/analytics";
-import { clinic } from "@/lib/clinic";
 import { z } from "zod";
 
 type MetaPixelWindow = Window & {
@@ -140,103 +139,20 @@ export function ConsultationForm() {
     setErrors({});
     setState("loading");
     try {
-      const firstName = result.data.name.trim().split(/\s+/)[0] ?? "";
-      const flodeskFields: Array<[string, string]> = [
-        ["firstName", firstName],
-        ["fields.", result.data.phone],
-        ["fields.", result.data.age],
-        ["fields.", result.data.sex],
-        [
-          "fields.",
-          `${result.data.problem} | Preferred contact: ${result.data.method} | Preferred time: ${result.data.time} | Address: ${result.data.address}`,
-        ],
-        ["confirm_email_address", ""],
-      ];
-      flodeskFields.forEach(([name, value]) => {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = name;
-        input.value = value;
-        form.appendChild(input);
-      });
-      form.action = "https://form.flodesk.com/forms/6b1d76a90e2cf015f9feadb4/submit";
-      form.method = "post";
-      HTMLFormElement.prototype.submit.call(form);
-      return;
-
-      /* The clinic notification channel is retained below for reference, but
-         Flodesk is now the authoritative form submission. */
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${clinic.email}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            _subject: "New Free Consultation Request — Deepsara Clinic",
-            _template: "table",
-            _captcha: "false",
-            _url: `${clinic.websiteUrl}/book-consultation`,
-            name: result.data.name,
-            age: result.data.age,
-            sex: result.data.sex,
-            address: result.data.address,
-            phone: result.data.phone,
-            email: result.data.email || "Not provided",
-            problem: result.data.problem,
-            preferred_contact_method: result.data.method,
-            preferred_consultation_time: result.data.time,
-            consent_to_contact: "Yes",
-            submitted_at: new Date().toISOString(),
-          }),
-        },
-      );
-      const body = (await response.json().catch(() => null)) as {
-        success?: boolean | string;
-        message?: string;
-      } | null;
-      const delivered =
-        response.ok &&
-        (body?.success === true || body?.success === "true");
-      // FormSubmit is only the optional clinic-notification channel. It may
-      // require one-time activation, but it must never block the Flodesk lead.
-      // Flodesk is submitted below and controls whether the visitor sees
-      // success.
-      if (!delivered) console.warn("FormSubmit notification was not delivered", body?.message);
-
-      const flodeskResponse = await fetch("/api/flodesk", {
+      const response = await fetch("/api/consultation", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: result.data.name,
-          email: result.data.email,
-          phone: result.data.phone,
-          age: result.data.age,
-          sex: result.data.sex,
-          problem: result.data.problem,
-          time: result.data.time,
-        }),
+        body: JSON.stringify(result.data),
       });
-      const flodeskBody = (await flodeskResponse.json().catch(() => null)) as {
+      const responseBody = (await response.json().catch(() => null)) as {
         error?: string;
       } | null;
-      if (!flodeskResponse.ok) {
-        throw new Error(
-          flodeskBody?.error ?? "We could not add your details to the email list. Please try again.",
-        );
-      }
+      if (!response.ok) throw new Error(responseBody?.error ?? "Please try again.");
       setState("success");
       const metaPixel = (window as MetaPixelWindow).fbq;
-      if (typeof metaPixel === "function") {
-        // Send only the generic conversion event. Never send patient details
-        // or medical information to Meta.
-        metaPixel("track", "Lead");
-      }
-      track("consultation_form_submit", {
-        method: result.data.method,
-      });
+      if (typeof metaPixel === "function") metaPixel("track", "Lead");
+      track("consultation_form_submit", { method: result.data.method });
+      return;
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "Please try again.");
       setState("error");
