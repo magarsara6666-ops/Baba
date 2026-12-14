@@ -68,6 +68,7 @@ export async function POST(request: Request) {
       }
     }
     const usesWebhook = Boolean(webhookUrl && webhookToken);
+    const resendKey = process.env.RESEND_API_KEY;
     const response = usesWebhook
       ? await fetch(webhookUrl!, {
           method: "POST",
@@ -82,7 +83,34 @@ export async function POST(request: Request) {
           }),
           signal: AbortSignal.timeout(10000),
         })
-      : await fetch(`https://formsubmit.co/ajax/${clinic.email}`, {
+      : resendKey
+        ? await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              from: "Deepsara Clinic <consultation@send.magarsara.com>",
+              to: [clinic.email],
+              subject: "New Free Consultation Request — Deepsara Clinic",
+              text: [
+                `Name: ${payload.name}`,
+                `Age: ${payload.age}`,
+                `Sex: ${payload.sex}`,
+                `Address: ${payload.address}`,
+                `Phone: ${payload.phone}`,
+                `Email: ${payload.email}`,
+                `Problem / Concern: ${payload.problem}`,
+                `Preferred contact method: ${payload.method}`,
+                `Preferred consultation time: ${payload.time}`,
+                `Submitted at: ${submittedAt}`,
+              ].join("\\n"),
+            }),
+            signal: AbortSignal.timeout(10000),
+          })
+        : await fetch(`https://formsubmit.co/ajax/${clinic.email}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -109,7 +137,7 @@ export async function POST(request: Request) {
           }),
           signal: AbortSignal.timeout(10000),
         });
-    if (usesWebhook) {
+    if (usesWebhook || resendKey) {
       if (!response.ok) throw new Error("delivery");
     } else {
       const result = (await response.json().catch(() => null)) as {
