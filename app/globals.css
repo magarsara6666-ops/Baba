@@ -1847,6 +1847,20 @@ svg {
   margin: 0 auto 24px;
   color: var(--teal);
 }
+.thank-you-video {
+  width: min(100%, 560px);
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  margin: 28px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #dfe9e5;
+}
+.thank-you-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 .honeypot {
   position: absolute;
   width: 1px;

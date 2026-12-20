@@ -180,6 +180,15 @@ export function ConsultationForm() {
           We’ve received your consultation request. Our team will contact you
           regarding the next steps.
         </p>
+        <div className="thank-you-video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/l0tltZ5yXXE"
+            title="Deepsara consultation information video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
         <Button className="btn btn-primary" onClick={() => setState("idle")}>
           Send another request
         </Button>
